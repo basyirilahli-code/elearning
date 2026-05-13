@@ -1,0 +1,121 @@
+{
+	"info": {
+		"_postman_id": "speaking-materials-api",
+		"name": "E-Learning Speaking Materials API",
+		"description": "Collection untuk testing API Speaking Materials E-Learning",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get All Materials",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/speaking-materials",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"speaking-materials"
+					]
+				},
+				"description": "Mendapatkan semua materi speaking yang sudah diupload"
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Material",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "title",
+							"value": "Pengenalan",
+							"type": "text",
+							"description": "Judul materi (required)"
+						},
+						{
+							"key": "description",
+							"value": "Belajar bahasa Ingris memperkenalkan diri",
+							"type": "text",
+							"description": "Deskripsi materi (optional)"
+						},
+						{
+							"key": "video",
+							"type": "file",
+							"src": [],
+							"description": "File video (required) - mp4, mov, avi"
+						},
+						{
+							"key": "pdf",
+							"type": "file",
+							"src": [],
+							"description": "File PDF (optional)"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/speaking-materials",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"speaking-materials"
+					]
+				},
+				"description": "Upload materi speaking baru dengan video dan PDF"
+			},
+			"response": []
+		},
+		{
+			"name": "Save Progress",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"material_id\": 1,\n    \"progress\": 75\n}"
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/speaking-materials/progress",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"speaking-materials",
+						"progress"
+					]
+				},
+				"description": "Menyimpan progress belajar user"
+			},
+			"response": []
+		}
+	]
+}
